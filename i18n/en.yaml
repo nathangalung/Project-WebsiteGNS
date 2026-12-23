@@ -14,10 +14,10 @@ send: Send via WhatsApp
 office: Office
 contact: Contact
 chatOnly: chat only
-rights: All Rights Reserved.
-consentText: We use Google Analytics cookies to see which pages are visited most. They are only active if you accept them.
+rights: All Rights Reserved
+consentText: We use Google Analytics cookies to see which pages are visited most. They are only active if you accept them
 consentAccept: Accept
 consentDecline: Decline
 notFoundTitle: Page Not Found
-notFoundText: The address is wrong or the page has been removed.
+notFoundText: The address is wrong or the page has been removed
 backHome: Back to Home
