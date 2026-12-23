@@ -103,6 +103,14 @@ textarea {
   text-align: center;
 }
 
+.card p,
+.about p,
+.statements p,
+.prose p,
+.prose li {
+  text-align: justify;
+}
+
 .lead {
   max-width: 44rem;
   margin: 0.75rem auto 0;
@@ -377,6 +385,10 @@ textarea {
   margin-top: 1rem;
 }
 
+.about p:last-child {
+  font-weight: 700;
+}
+
 .statements {
   display: grid;
   gap: 1.5rem;
@@ -392,6 +404,7 @@ textarea {
 
 .statements h3 {
   margin-bottom: 0.5rem;
+  text-align: center;
 }
 
 /* Products and customers */
