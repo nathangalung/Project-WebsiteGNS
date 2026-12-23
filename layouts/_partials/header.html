@@ -1,0 +1,17 @@
+<header class="header">
+  <a class="brand" href="{{ partial "url.html" (dict "page" site.Home "kind" "rel") }}">
+    {{ partial "logo.html" (dict "src" "Color.png") }}
+    <span>{{ hugo.Data.company.name | upper }}</span>
+  </a>
+  <button class="menu-button" type="button" popovertarget="menu" aria-label="{{ T "openMenu" }}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <nav class="menu" id="menu" popover aria-label="{{ T "mainNav" }}">
+    <button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="{{ T "closeMenu" }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    {{ partial "links.html" (dict "page" . "paths" site.Params.nav) }}
+    {{ partial "languages.html" . }}
+  </nav>
+</header>
+<script>{{ (resources.Get "js/menu.js" | js.Build (dict "minify" true)).Content | safeJS }}</script>

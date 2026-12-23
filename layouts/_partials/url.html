@@ -1,0 +1,6 @@
+{{- /* Permalink without trailing slash */ -}}
+{{- $url := cond (eq .kind "abs") .page.Permalink .page.RelPermalink -}}
+{{- if and (ne $url "/") (ne $url site.BaseURL) -}}
+  {{- $url = strings.TrimSuffix "/" $url -}}
+{{- end -}}
+{{- return $url -}}

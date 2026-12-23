@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{- $company := hugo.Data.company }}
+<section class="wrap section">
+  <h1 class="center">{{ .Title }}</h1>
+  <p class="lead center">{{ .Params.lead }}</p>
+  <div class="contact">
+    <form id="contact-form" action="{{ $company.whatsapp.link }}">
+      <label for="name">{{ T "fullName" }}</label>
+      <input id="name" autocomplete="name" required>
+      <label for="email">{{ T "email" }}</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <label for="message">{{ T "message" }}</label>
+      <textarea id="message" name="text" rows="6" required></textarea>
+      <button class="button">{{ T "send" }}</button>
+    </form>
+    <div class="contact-info">
+      <h2>{{ $company.name }}</h2>
+      <h3>{{ T "office" }}</h3>
+      {{ partial "address.html" . }}
+      <h3>{{ T "contact" }}</h3>
+      <p>Call Center: <a href="{{ $company.phone.link | safeURL }}">{{ $company.phone.display }}</a></p>
+      <p>WhatsApp: <a href="{{ $company.whatsapp.link }}">{{ $company.whatsapp.display }}</a> ({{ T "chatOnly" }})</p>
+      <h3>{{ T "email" }}</h3>
+      <p><a href="mailto:{{ $company.email }}">{{ $company.email }}</a></p>
+    </div>
+  </div>
+</section>
+<script>{{ (resources.Get "js/contact.js" | js.Build (dict "minify" true)).Content | safeJS }}</script>
+{{ end }}

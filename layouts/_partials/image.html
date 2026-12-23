@@ -1,0 +1,17 @@
+{{- /* Responsive WebP image */ -}}
+{{- $src := resources.Get (printf "images/%s" .src) -}}
+{{- if not $src -}}{{- errorf "Missing image: assets/images/%s" .src -}}{{- end -}}
+{{- $srcset := slice -}}
+{{- $largest := $src -}}
+{{- range .widths -}}
+  {{- if le . $src.Width -}}
+    {{- $largest = $src.Resize (printf "%dx webp" .) -}}
+    {{- $srcset = $srcset | append (printf "%s %dw" $largest.RelPermalink .) -}}
+  {{- end -}}
+{{- end -}}
+{{- if eq (len $srcset) 0 -}}
+  {{- $largest = $src.Resize (printf "%dx webp" $src.Width) -}}
+{{- end -}}
+<img src="{{ $largest.RelPermalink }}"
+  {{- with $srcset }} srcset="{{ delimit . ", " }}" sizes="{{ $.sizes }}"{{ end }} width="{{ $largest.Width }}" height="{{ $largest.Height }}" alt="{{ .alt }}"
+  {{- if .priority }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">

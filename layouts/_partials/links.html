@@ -1,0 +1,7 @@
+{{- /* Links to configured pages */ -}}
+{{- $current := .page -}}
+{{- range .paths -}}
+{{- $target := site.GetPage . -}}
+{{- if not $target -}}{{- errorf "Missing page %s in %s" . site.Language.Name -}}{{- end }}
+<a href="{{ partial "url.html" (dict "page" $target "kind" "rel") }}"{{ if eq $target $current }} aria-current="page"{{ end }}>{{ $target.LinkTitle }}</a>
+{{- end -}}

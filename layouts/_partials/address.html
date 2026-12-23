@@ -1,0 +1,3 @@
+<address>
+  {{- range $i, $line := hugo.Data.company.address.lines }}{{ if $i }}<br>{{ end }}{{ $line }}{{ end -}}
+</address>

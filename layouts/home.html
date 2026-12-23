@@ -1,0 +1,26 @@
+{{ define "main" }}
+<section class="hero">
+  {{ partial "image.html" (dict "src" "home/Sea.png" "alt" "" "widths" (slice 640 960 1372) "sizes" "(min-width: 1200px) 100vw, (min-width: 768px) 1200px, (min-width: 640px) 900px, 600px" "priority" true) }}
+  <div class="wrap hero-text">
+    <h1>{{ .Params.heading }}</h1>
+    <p>{{ .Params.lead }}</p>
+    <a class="button button-light" href="{{ partial "url.html" (dict "page" (site.GetPage "/contact") "kind" "rel") }}">{{ T "contactUs" }}</a>
+  </div>
+</section>
+<section class="wrap section">
+  <h2 class="center">{{ .Params.tagline }}</h2>
+  <div class="cards">
+    {{- range .Params.cards }}
+    {{- $target := site.GetPage .page }}
+    <article class="card">
+      <h3>{{ $target.Title }}</h3>
+      <p>{{ .text }}</p>
+      <a href="{{ partial "url.html" (dict "page" $target "kind" "rel") }}" aria-label="{{ T "seeMore" }}: {{ $target.Title }}">{{ T "seeMore" }} <span aria-hidden="true">&rarr;</span></a>
+    </article>
+    {{- end }}
+  </div>
+  <div class="mespas">
+    {{ partial "image.html" (dict "src" "home/MESPAS.png" "alt" "MESPAS ID G6C-D91") }}
+  </div>
+</section>
+{{ end }}

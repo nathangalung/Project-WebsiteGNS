@@ -1,0 +1,19 @@
+{{- $company := hugo.Data.company -}}
+<footer class="footer">
+  <div>
+    <p class="footer-brand">{{ partial "logo.html" (dict "src" "White.png") }}{{ $company.name | upper }}</p>
+    {{ partial "address.html" . }}
+  </div>
+  <div class="footer-links">
+    {{ partial "links.html" (dict "page" . "paths" site.Params.nav) }}
+  </div>
+  <div class="footer-contact">
+    <a href="{{ $company.whatsapp.link }}">{{ partial "icon.html" "whatsapp" }}{{ $company.whatsapp.display }} ({{ T "chatOnly" }})</a>
+    <a href="{{ $company.phone.link | safeURL }}">{{ partial "icon.html" "phone" }}{{ $company.phone.display }}</a>
+    <a href="mailto:{{ $company.email }}">{{ partial "icon.html" "email" }}{{ $company.email }}</a>
+  </div>
+  <p class="footer-copyright">&copy; {{ now.Year }} {{ $company.name }}. {{ T "rights" }}</p>
+  <div class="footer-legal">
+    {{ partial "links.html" (dict "page" . "paths" site.Params.legal) }}
+  </div>
+</footer>

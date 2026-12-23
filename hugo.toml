@@ -1,0 +1,28 @@
+baseURL = 'https://globalsakti.com/'
+defaultContentLanguage = 'id'
+disableKinds = ['rss', 'taxonomy', 'term']
+
+[languages.id]
+contentDir = 'content/id'
+label = 'Bahasa Indonesia'
+locale = 'id-ID'
+title = 'PT Global Niaga Sakti'
+weight = 1
+
+[languages.en]
+contentDir = 'content/en'
+label = 'English'
+locale = 'en-US'
+title = 'PT Global Niaga Sakti'
+weight = 2
+
+[params]
+analyticsID = 'G-XZEJPDC2G2'
+nav = ['/', '/about', '/product', '/customer', '/contact']
+legal = ['/pnp', '/tnc', '/disclaimer']
+
+[imaging]
+resampleFilter = 'lanczos'
+
+[minify]
+minifyOutput = true
