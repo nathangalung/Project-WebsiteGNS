@@ -1,0 +1,25 @@
+{{- $company := hugo.Data.company -}}
+{{- $logo := (resources.Get "images/logo/Color.png").Resize "512x512 png" -}}
+{{- $schema := dict
+  "@context" "https://schema.org"
+  "@type" "LocalBusiness"
+  "@id" (printf "%s#company" site.BaseURL)
+  "name" $company.name
+  "url" site.BaseURL
+  "logo" $logo.Permalink
+  "image" $logo.Permalink
+  "telephone" $company.phone.international
+  "email" $company.email
+  "address" (dict
+    "@type" "PostalAddress"
+    "streetAddress" $company.address.street
+    "addressLocality" $company.address.city
+    "postalCode" $company.address.postalCode
+    "addressCountry" "ID")
+  "openingHoursSpecification" (dict
+    "@type" "OpeningHoursSpecification"
+    "dayOfWeek" (slice "Monday" "Tuesday" "Wednesday" "Thursday" "Friday")
+    "opens" $company.hours.opens
+    "closes" $company.hours.closes)
+-}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>

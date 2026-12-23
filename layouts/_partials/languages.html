@@ -1,0 +1,8 @@
+{{- /* Language links for current page */ -}}
+{{- $current := .Language.Name -}}
+{{- $versions := cond (eq .Kind "404") site.Home.AllTranslations .AllTranslations -}}
+<div class="languages" role="group" aria-label="{{ T "language" }}">
+  {{- range $versions }}
+  <a href="{{ partial "url.html" (dict "page" . "kind" "rel") }}" hreflang="{{ .Language.Name }}" lang="{{ .Language.Name }}" aria-label="{{ .Language.Label }}"{{ if eq .Language.Name $current }} aria-current="true"{{ end }}>{{ upper .Language.Name }}</a>
+  {{- end }}
+</div>

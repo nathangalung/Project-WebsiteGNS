@@ -1,0 +1,6 @@
+<div class="consent" id="consent" role="region" aria-label="Cookie" data-analytics-id="{{ site.Params.analyticsID }}" hidden>
+  <p>{{ T "consentText" }}</p>
+  <button class="button" type="button" value="accepted">{{ T "consentAccept" }}</button>
+  <button class="button button-muted" type="button" value="declined">{{ T "consentDecline" }}</button>
+</div>
+<script>{{ (resources.Get "js/consent.js" | js.Build (dict "minify" true)).Content | safeJS }}</script>

@@ -1,0 +1,20 @@
+{{ define "main" }}
+<section class="wrap section">
+  <h1 class="center">{{ .Title }}</h1>
+  <div class="about">
+    {{ partial "image.html" (dict "src" "about/Harbour.png" "alt" .Params.imageAlt "widths" (slice 480 720 972) "sizes" "(min-width: 1024px) 560px, 100vw" "priority" true) }}
+    <div>{{ .Content }}</div>
+  </div>
+  <h2 class="center">{{ .Params.tagline }}</h2>
+  <div class="statements">
+    <section>
+      <h3>{{ T "vision" }}</h3>
+      <p>{{ .Params.vision }}</p>
+    </section>
+    <section>
+      <h3>{{ T "mission" }}</h3>
+      <p>{{ .Params.mission }}</p>
+    </section>
+  </div>
+</section>
+{{ end }}

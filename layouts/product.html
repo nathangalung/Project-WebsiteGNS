@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section class="wrap section center">
+  <h1>{{ .Title }}</h1>
+  <p class="lead">{{ .Params.lead }}</p>
+  <ul class="products">
+    {{- range $i, $product := hugo.Data.products }}
+    <li>
+      {{ partial "image.html" (dict "src" (printf "product/%s" .image) "alt" "" "widths" (slice 420 837) "sizes" "430px" "priority" (eq $i 0)) }}
+      <h2>{{ .name }}</h2>
+    </li>
+    {{- end }}
+  </ul>
+  <p class="lead">{{ .Params.closing }}</p>
+  <a class="button" href="{{ partial "url.html" (dict "page" (site.GetPage "/contact") "kind" "rel") }}">{{ T "contactUs" }}</a>
+</section>
+{{ end }}

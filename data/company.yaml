@@ -1,0 +1,21 @@
+name: PT Global Niaga Sakti
+email: sales@globalsakti.com
+phone:
+  display: 021-5099 6969 (ext. 1249)
+  link: tel:+622150996969,1249
+  international: +62-21-5099-6969
+whatsapp:
+  display: 0811-999-0991
+  link: https://wa.me/628119990991
+address:
+  lines:
+    - Gedung Wirausaha Lantai 1, Unit 104
+    - Jl. HR. Rasuna Said Kav. C5
+    - Kuningan, Setiabudi
+    - Jakarta Selatan 12920
+  street: Gedung Wirausaha Lantai 1, Unit 104, Jl. HR. Rasuna Said Kav. C5
+  city: Jakarta Selatan
+  postalCode: "12920"
+hours:
+  opens: "08:00"
+  closes: "17:00"

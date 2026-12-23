@@ -1,0 +1,44 @@
+{{- $company := hugo.Data.company -}}
+{{- $title := printf "%s | %s" .Title $company.name -}}
+{{- $font := resources.Get "fonts/inter-latin.woff2" | fingerprint -}}
+{{- $logo := resources.Get "images/logo/Color.png" -}}
+{{- $icon := ($logo.Crop "1780x1780 Center").Resize "96x96 png" -}}
+{{- $cover := (resources.Get "images/home/Sea.png").Fill "1200x630 Right jpeg q80" -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- if eq .Kind "404" }}
+<title>{{ T "notFoundTitle" }} | {{ $company.name }}</title>
+<meta name="robots" content="noindex">
+{{- else }}
+{{- $url := partial "url.html" (dict "page" . "kind" "abs") }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ .Description }}">
+<link rel="canonical" href="{{ $url }}">
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Name }}" href="{{ partial "url.html" (dict "page" . "kind" "abs") }}">
+{{- if eq .Language.Name "en" }}
+<link rel="alternate" hreflang="x-default" href="{{ partial "url.html" (dict "page" . "kind" "abs") }}">
+{{- end }}
+{{- end }}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ $company.name }}">
+<meta property="og:locale" content="{{ replace .Language.Locale "-" "_" }}">
+<meta property="og:url" content="{{ $url }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ .Description }}">
+<meta property="og:image" content="{{ $cover.Permalink }}">
+<meta property="og:image:width" content="{{ $cover.Width }}">
+<meta property="og:image:height" content="{{ $cover.Height }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- end }}
+<meta name="theme-color" content="#050052">
+<link rel="icon" type="image/png" sizes="96x96" href="{{ $icon.RelPermalink }}">
+<link rel="preload" href="{{ $font.RelPermalink }}" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url({{ $font.RelPermalink | safeCSS }}) format("woff2");font-weight:100 900;font-display:swap}
+{{ (resources.Get "css/main.css" | css.Build (dict "minify" true)).Content | safeCSS }}
+</style>
+{{- if or .IsHome (eq .Layout "contact") }}
+{{ partial "schema.html" . }}
+{{- end }}
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>

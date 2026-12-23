@@ -1,0 +1,4 @@
+{{- /* Logo without transparent margin */ -}}
+{{- $logo := resources.Get (printf "images/logo/%s" .src) -}}
+{{- $logo = ($logo.Crop "1514x1748 Center").Resize "x112 webp q90" -}}
+<img class="logo" src="{{ $logo.RelPermalink }}" width="{{ $logo.Width }}" height="{{ $logo.Height }}" alt="">

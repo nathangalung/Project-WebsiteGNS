@@ -1,0 +1,8 @@
+{{ define "main" }}
+<section class="wrap section center">
+  <h1>{{ T "notFoundTitle" }}</h1>
+  <p class="lead">{{ T "notFoundText" }}</p>
+  <a class="button" href="{{ partial "url.html" (dict "page" site.Home "kind" "rel") }}">{{ T "backHome" }}</a>
+  <p class="lead" lang="en">Page not found. <a href="/en">Go to the English home page</a></p>
+</section>
+{{ end }}

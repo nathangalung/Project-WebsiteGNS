@@ -1,0 +1,16 @@
+- name: Engine Supplies
+  image: Engine.png
+- name: Safety Equipment
+  image: Safety.png
+- name: Electric Supplies
+  image: Electric.png
+- name: Deck Supplies
+  image: Deck.png
+- name: Cabin Supplies
+  image: Cabin.png
+- name: Medical Store Supplies
+  image: Medical.png
+- name: Safety Lubricants and Calibration
+  image: Lubricants.png
+- name: Sealing Element
+  image: Sealing.png
